@@ -55,6 +55,11 @@ public class MeniuCombo extends Produs {
     }
 
     @Override
+    public String categorie() {
+        return "Meniuri combo";
+    }
+
+    @Override
     public double pretFinal() {
         double suma = 0;
         for (Produs p : componente) {
@@ -66,8 +71,8 @@ public class MeniuCombo extends Produs {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("#%d [COMBO -%d%%] %s (pret final: %.2f lei, disponibil: %d) -> contine: ",
-                getId(), PROCENT_REDUCERE, denumire, pretFinal(), calculeazaStocMinim(componente)));
+        sb.append(String.format("#%d [%s -%d%%] %s (pret final: %.2f lei, disponibil: %d) -> contine: ",
+                getId(), categorie(), PROCENT_REDUCERE, denumire, pretFinal(), calculeazaStocMinim(componente)));
         for (int i = 0; i < componente.size(); i++) {
             sb.append(componente.get(i).getDenumire());
             if (i < componente.size() - 1) sb.append(" + ");

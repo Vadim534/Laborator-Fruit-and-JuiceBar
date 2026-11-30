@@ -2,7 +2,7 @@ package lab3;
 
 import java.util.Objects;
 
-public class Produs {
+public abstract class Produs {
     private static int contorId = 0;
 
     private final int id;
@@ -10,7 +10,7 @@ public class Produs {
     protected double pretBaza;
     protected int stoc;
 
-    public Produs(String denumire, double pretBaza, int stoc) {
+    protected Produs(String denumire, double pretBaza, int stoc) {
         if (denumire == null || denumire.isBlank()) {
             throw new IllegalArgumentException("Denumirea produsului nu poate fi goala.");
         }
@@ -27,7 +27,7 @@ public class Produs {
         this.stoc = stoc;
     }
 
-    public Produs(String denumire, double pretBaza) {
+    protected Produs(String denumire, double pretBaza) {
         this(denumire, pretBaza, 10);
     }
 
@@ -61,14 +61,14 @@ public class Produs {
         this.stoc = stoc;
     }
 
-    public double pretFinal() {
-        return pretBaza;
-    }
+    public abstract String categorie();
+
+    public abstract double pretFinal();
 
     @Override
     public String toString() {
-        return String.format("#%d %s (baza: %.2f lei, final: %.2f lei, stoc: %d)",
-                id, denumire, pretBaza, pretFinal(), stoc);
+        return String.format("#%d [%s] %s (baza: %.2f lei, final: %.2f lei, stoc: %d)",
+                id, categorie(), denumire, pretBaza, pretFinal(), stoc);
     }
 
     @Override

@@ -1,7 +1,9 @@
 package lab3;
 
-public class FructIntreg extends Produs {
-    private int gramajGrame;
+import lab3.PreparabilLaComanda;
+
+public class FructIntreg extends Produs implements PreparabilLaComanda {
+    private final int gramajGrame;
 
     public FructIntreg(String denumire, double pretBaza, int stoc, int gramajGrame) {
         super(denumire, pretBaza, stoc);
@@ -16,10 +18,24 @@ public class FructIntreg extends Produs {
     }
 
     @Override
+    public String categorie() {
+        return "Fructe intregi";
+    }
+
+    @Override
     public double pretFinal() {
-        // Fructele peste 200g au un adaos de 1.50 lei fata de pretul de baza
         double adaos = (gramajGrame > 200) ? 1.50 : 0.0;
-        return super.pretFinal() + adaos;
+        return pretBaza + adaos;
+    }
+
+    @Override
+    public String instructiuniPreparare() {
+        return "Se spala si se portioneaza la cerere";
+    }
+
+    @Override
+    public int timpEstimatMinute() {
+        return 1;
     }
 
     @Override

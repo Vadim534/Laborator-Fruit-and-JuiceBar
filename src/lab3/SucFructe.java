@@ -1,6 +1,8 @@
 package lab3;
 
-public class SucFructe extends Produs {
+import lab3.PreparabilLaComanda;
+
+public class SucFructe extends Produs implements PreparabilLaComanda {
     protected int volumMl;
     protected TipPreparare tipPreparare;
 
@@ -25,9 +27,24 @@ public class SucFructe extends Produs {
     }
 
     @Override
+    public String categorie() {
+        return "Sucuri";
+    }
+
+    @Override
     public double pretFinal() {
         double multiplicatorVolum = (volumMl >= 400) ? 1.20 : 1.0;
-        return super.pretFinal() * tipPreparare.getCoeficient() * multiplicatorVolum;
+        return pretBaza * tipPreparare.getCoeficient() * multiplicatorVolum;
+    }
+
+    @Override
+    public String instructiuniPreparare() {
+        return "Preparare " + tipPreparare + " (" + volumMl + " ml)";
+    }
+
+    @Override
+    public int timpEstimatMinute() {
+        return 2;
     }
 
     @Override

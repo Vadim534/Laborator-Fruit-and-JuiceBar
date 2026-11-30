@@ -43,7 +43,7 @@ public class Bon {
 
         System.out.printf("Subtotal:                  %.2f lei%n", brut);
         if (reducere.compareTo(BigDecimal.ZERO) > 0) {
-            System.out.printf("Reducere 3+ sucuri (-15%%): -%.2f lei%n", reducere);
+            System.out.printf("Reducere aplicata:         -%.2f lei%n", reducere);
         }
         System.out.printf("TOTAL DE PLATA:            %.2f lei%n", total);
 

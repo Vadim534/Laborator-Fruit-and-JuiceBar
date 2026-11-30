@@ -18,19 +18,21 @@ public class ZiLaStand {
         System.out.println("Minim produse: " + MIN_PRODUSE + " | Reducere combo: "
                 + REDUCERE_COMBO + "% | Cadou la fiecare al " + K_BON_CADOU + "-lea bon\n");
 
-        // --- VERIFICARE ETAPA 2: validari si contor static ---
+        // --- VERIFICARE ETAPA 1: clasa abstracta Produs nu se instantiaza direct ---
+        // Exemplu eroare compilator la incercarea new Produs(...):
+        // "java: lab3.Produs is abstract; cannot be instantiated"
         try {
-            new Produs("", 10, 5);
+            new FructIntreg("", 10, 5, 150);
         } catch (IllegalArgumentException e) {
-            System.out.println("[Test Etapa 2 OK] Exceptie denumire goala: " + e.getMessage());
+            System.out.println("[Test validare OK] Exceptie denumire goala: " + e.getMessage());
         }
         try {
-            new Produs("Test", -5, 5);
+            new FructIntreg("Test", -5, 5, 150);
         } catch (IllegalArgumentException e) {
-            System.out.println("[Test Etapa 2 OK] Exceptie pret negativ: " + e.getMessage());
+            System.out.println("[Test validare OK] Exceptie pret negativ: " + e.getMessage());
         }
 
-        // --- ETAPA 3: Crearea celor 7 produse din stand ---
+        // --- ETAPA 3: Crearea produselor din stand ---
         FructIntreg mar = new FructIntreg("Mar Golden", 5.00, 15, 180);
         FructIntreg banana = new FructIntreg("Banana", 6.00, 12, 160);
         FructIntreg portocala = new FructIntreg("Portocala dulce", 7.00, 10, 230); // id = 3!
@@ -43,18 +45,18 @@ public class ZiLaStand {
         SalataDulceFructe salataTropicala = new SalataDulceFructe("Salata dulce tropicala", 20.00, 5, 4, "miere si cocos");
         SalataDulceFructe salataSezon = new SalataDulceFructe("Salata dulce de sezon", 17.00, 2, 3, "scortisoara");
 
-        System.out.println("\n[Test Etapa 2 OK] ID-ul celui de-al treilea produs (Portocala): " + portocala.getId());
+        System.out.println("\n[Test ID OK] ID-ul celui de-al treilea produs (Portocala): " + portocala.getId());
 
         List<Produs> catalog = List.of(mar, banana, portocala, sucPortocale,
                 sucAnanas, smoothieCapsuni, salataTropicala, salataSezon);
 
-        System.out.println("\n=== ETAPA 3: CATALOGUL STANDULUI (" + catalog.size() + " produse) ===");
+        System.out.println("\n=== CATALOGUL STANDULUI (" + catalog.size() + " produse) ===");
         for (Produs p : catalog) {
             System.out.println(p);
         }
 
-        // --- ETAPA 4: Experiment BigDecimal ---
-        System.out.println("\n=== ETAPA 4: EXPERIMENT BIGDECIMAL ===");
+        // --- EXPERIMENT BIGDECIMAL ---
+        System.out.println("\n=== EXPERIMENT BIGDECIMAL ===");
         double s = 0;
         for (int i = 0; i < 10; i++) s += 0.10;
         System.out.println("double s = " + s);
@@ -63,8 +65,8 @@ public class ZiLaStand {
         for (int i = 0; i < 10; i++) b = b.add(new BigDecimal("0.10"));
         System.out.println("BigDecimal b = " + b);
 
-        // --- ETAPA 6.1: Demonstratia agregarii ---
-        System.out.println("\n=== ETAPA 6.1: DEMONSTRATIE AGREGARE MENIURI ===");
+        // --- DEMONSTRATIA AGREGARII MENIURI ---
+        System.out.println("\n=== DEMONSTRATIE AGREGARE MENIURI ===");
         Meniu meniuDimineata = new Meniu("Meniul Diminetii");
         meniuDimineata.adaugaProdus(sucPortocale);
         meniuDimineata.adaugaProdus(banana);
@@ -85,17 +87,16 @@ public class ZiLaStand {
         meniuDimineata = null;
         System.out.println("3) Dupa meniuDimineata = null, produsul exista in continuare: " + sucPortocale);
 
-        // --- ETAPA 6.2: MeniuCombo ---
+        // --- MENIU COMBO ---
         MeniuCombo comboEnergiaZilei = new MeniuCombo("Combo Energia Zilei",
                 List.of(sucPortocale, salataTropicala, banana));
-        System.out.println("\n=== ETAPA 6.2: MENIU COMBO ===");
+        System.out.println("\n=== MENIU COMBO ===");
         System.out.println(comboEnergiaZilei);
 
-        // --- ETAPA 7: Simularea unei zile la stand (5 comenzi) ---
-        System.out.println("\n=== ETAPA 7: SIMULARE ZI LA STAND (5 COMENZI) ===\n");
+        // --- SIMULAREA UNEI ZILE LA STAND (5 COMENZI) ---
+        System.out.println("\n=== SIMULARE ZI LA STAND (5 COMENZI) ===\n");
         List<Bon> bonuriEmise = new ArrayList<>();
 
-        // Comanda 1: acelasi produs adaugat de 2 ori -> o singura linie
         Comanda c1 = new Comanda();
         c1.adauga(mar, 2);
         c1.adauga(mar, 1);
@@ -104,7 +105,6 @@ public class ZiLaStand {
         b1.tipareste();
         bonuriEmise.add(b1);
 
-        // Comanda 2: regula proprie activa (3+ sucuri -> -15% la sucuri)
         Comanda c2 = new Comanda();
         c2.adauga(sucPortocale, 2);
         c2.adauga(smoothieCapsuni, 1);
@@ -112,16 +112,14 @@ public class ZiLaStand {
         b2.tipareste();
         bonuriEmise.add(b2);
 
-        // Comanda 3: contine MeniuCombo + refuz partial de stoc
         Comanda c3 = new Comanda();
         c3.adauga(comboEnergiaZilei, 1);
-        c3.adauga(salataSezon, 5); // stocul e doar 2 -> refuzat fara a modifica stocul!
+        c3.adauga(salataSezon, 5);
         c3.adauga(salataSezon, 1);
         Bon b3 = new Bon(c3);
         b3.tipareste();
         bonuriEmise.add(b3);
 
-        // Comanda 4: BONUL #4 (k = 4) -> PRIMESTE CADOU!
         Comanda c4 = new Comanda();
         c4.adauga(sucAnanas, 2);
         c4.adauga(portocala, 3);
@@ -129,11 +127,10 @@ public class ZiLaStand {
         b4.tipareste();
         bonuriEmise.add(b4);
 
-        // Comanda 5: comanda standard + incercare combo cu componenta epuizata
         Comanda c5 = new Comanda();
-        c5.adauga(salataSezon, 1); // ultimul din stoc -> stoc salataSezon devine 0
+        c5.adauga(salataSezon, 1);
         MeniuCombo comboSezon = new MeniuCombo("Combo Sezon", List.of(salataSezon, mar));
-        c5.adauga(comboSezon, 1);  // refuzat deoarece salataSezon are stoc 0
+        c5.adauga(comboSezon, 1);
         c5.adauga(smoothieCapsuni, 1);
         Bon b5 = new Bon(c5);
         b5.tipareste();
